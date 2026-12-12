@@ -1,4 +1,6 @@
+// ===================================
 // SUPABASE CONNECTION
+// ===================================
 
 const SUPABASE_URL =
     "https://ijjwztisuyavzcaotats.supabase.co";
@@ -6,13 +8,16 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_E2wn0QhCJEKI7GYc3pDTKA_SmrPaM3p";
 
+
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
 
 
+// ===================================
 // LOAD LOGGED-IN USER
+// ===================================
 
 async function loadDashboardUser() {
 
@@ -23,20 +28,48 @@ async function loadDashboardUser() {
             error
         } = await supabaseClient.auth.getUser();
 
+
+        // USER SESSION CHECK
+
         if (error || !user) {
 
-            window.location.href = "hero/index.html";
+            // Root dashboard.html → root index.html
+
+            window.location.href = "index.html";
+
             return;
 
         }
 
+
+        // USER NAME
+
         const name =
             user.user_metadata?.full_name || "Student";
 
-        document.getElementById("userName").textContent = name;
 
-        document.querySelector(".user-avatar").textContent =
-            name.charAt(0).toUpperCase();
+        const userNameElement =
+            document.getElementById("userName");
+
+
+        const avatarElement =
+            document.querySelector(".user-avatar");
+
+
+        if (userNameElement) {
+
+            userNameElement.textContent = name;
+
+        }
+
+
+        if (avatarElement) {
+
+            avatarElement.textContent =
+                name.charAt(0).toUpperCase();
+
+        }
+
 
     } catch (error) {
 
@@ -47,27 +80,48 @@ async function loadDashboardUser() {
 }
 
 
-// DASHBOARD NAVIGATION
+// ===================================
+// DASHBOARD BUTTON NAVIGATION
+// ===================================
 
 function openFeature(feature) {
 
-    if (feature === "Mock Interview") {
+    const selectedFeature =
+        String(feature).trim().toLowerCase();
+
+
+    // MOCK INTERVIEW → CATEGORY PAGE
+
+    if (selectedFeature === "mock interview") {
 
         window.location.href = "mock.html";
+
         return;
 
     }
 
-    if (feature === "AI Assistant") {
 
-        alert("AI Assistant will be available soon.");
+    // AI ASSISTANT
+
+    if (selectedFeature === "ai assistant") {
+
+        alert(
+            "AI Assistant will be available soon."
+        );
+
         return;
 
     }
 
-    if (feature === "Interview") {
 
-        alert("Interview will be available soon.");
+    // INTERVIEW
+
+    if (selectedFeature === "interview") {
+
+        alert(
+            "Interview will be available soon."
+        );
+
         return;
 
     }
@@ -75,11 +129,15 @@ function openFeature(feature) {
 }
 
 
-// MAKE FUNCTION AVAILABLE TO HTML
+// ===================================
+// CONNECT HTML BUTTON TO JAVASCRIPT
+// ===================================
 
 window.openFeature = openFeature;
 
 
+// ===================================
 // START DASHBOARD
+// ===================================
 
 loadDashboardUser();
