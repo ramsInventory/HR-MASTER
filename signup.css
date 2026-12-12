@@ -1,0 +1,444 @@
+
+:root {
+    --green: #173E32;
+    --green-light: #245844;
+    --cream: #F7F5EC;
+    --gold: #C5A66A;
+    --dark: #17221D;
+    --white: #FFFFFF;
+    --gray: #777F79;
+    --border: #E5E5DC;
+    --danger: #C0392B;
+}
+
+* {
+    margin:  0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    color: var(--dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 16px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 720px;
+    background: var(--white);
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(23, 62, 50, 0.12);
+}
+
+/* FORM PANELS */
+
+.form-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--white);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+    transition: transform 0.7s ease, opacity 0.5s ease;
+}
+
+.signup-panel {
+    left: 0;
+    z-index: 2;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.login-panel {
+    left: 0;
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.form-content {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 35px 45px 45px;
+}
+
+.brand {
+    display: inline-block;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.form-heading {
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.form-heading h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    color: var(--green);
+    margin-bottom: 9px;
+}
+
+.sub-heading {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.section-title {
+    font-size: 14px;
+    color: var(--green);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin: 27px 0 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FEFEFC;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(36, 88, 68, 0.09);
+}
+
+.field input:disabled {
+    background: #F0F0EA;
+    cursor: not-allowed;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.hint {
+    color: var(--gray);
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.submit-btn {
+    width: 100%;
+    min-height: 47px;
+    border: none;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.submit-btn:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+}
+
+.form-message {
+    min-height: 20px;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 13px;
+    line-height: 1.5;
+}
+
+.form-message.success {
+    color: var(--green-light);
+}
+
+.form-message.error-message {
+    color: var(--danger);
+}
+
+/* SLIDING GREEN PANEL */
+
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 10;
+    transition: transform 0.7s ease;
+}
+
+.overlay {
+    position: relative;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--green), #102D24);
+    transform: translateX(0);
+    transition: transform 0.7s ease;
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px;
+    color: var(--white);
+    transition: transform 0.7s ease, opacity 0.5s ease;
+}
+
+.overlay-panel .eyebrow {
+    color: var(--gold);
+}
+
+.overlay-panel h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 17px;
+}
+
+.overlay-panel p:not(.eyebrow) {
+    max-width: 300px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.overlay-right {
+    right: 0;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.overlay-left {
+    left: 0;
+    opacity: 0;
+    transform: translateX(-20%);
+}
+
+.outline-btn {
+    min-width: 150px;
+    padding: 13px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: var(--green);
+}
+
+/* LOGIN ACTIVE STATE */
+
+.auth-wrapper.login-active .signup-panel {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-wrapper.login-active .login-panel {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+.auth-wrapper.login-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+.auth-wrapper.login-active .overlay {
+    transform: translateX(50%);
+}
+
+.auth-wrapper.login-active .overlay-right {
+    opacity: 0;
+    transform: translateX(20%);
+}
+
+.auth-wrapper.login-active .overlay-left {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* MOBILE SWITCH */
+
+.mobile-switch {
+    display: none;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.mobile-switch button {
+    border: none;
+    background: none;
+    color: var(--green);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .auth-wrapper {
+        max-width: 520px;
+        min-height: auto;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .form-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        transform: none;
+        opacity: 1;
+        transition: opacity 0.35s ease;
+    }
+
+    .signup-panel {
+        display: block;
+    }
+
+    .login-panel {
+        display: none;
+    }
+
+    .auth-wrapper.login-active .signup-panel {
+        display: none;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .auth-wrapper.login-active .login-panel {
+        display: block;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .overlay-container {
+        display: none;
+    }
+
+    .form-content {
+        padding: 28px 23px 35px;
+    }
+
+    .brand {
+        margin-bottom: 27px;
+    }
+
+    .form-heading h1 {
+        font-size: 30px;
+    }
+
+    .mobile-switch {
+        display: block;
+    }
+
+    .form-grid {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .form-content {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
