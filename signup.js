@@ -485,7 +485,11 @@ get("loginForm").addEventListener("submit", async function (event) {
             throw new Error("Login details do not match.");
         }
 
-        window.location.href = "dashboard.html";
+        // signup/signup.html -> dashboard/dashboard.html
+        window.location.href = new URL(
+            "../dashboard/dashboard.html",
+            window.location.href
+        ).href;
 
     } catch (error) {
 

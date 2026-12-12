@@ -16,25 +16,6 @@ const supabaseClient = window.supabase.createClient(
 
 
 // ===================================
-// PROJECT BASE PATH
-// ===================================
-
-function getProjectBase() {
-
-    const path = window.location.pathname;
-
-    const isDashboardFolder =
-        /\/dashboard\/dashboard\.html$/i.test(path);
-
-    return new URL(
-        isDashboardFolder ? "../" : "./",
-        window.location.href
-    );
-
-}
-
-
-// ===================================
 // LOAD LOGGED-IN USER
 // ===================================
 
@@ -50,9 +31,10 @@ async function loadDashboardUser() {
 
         if (error || !user) {
 
+            // dashboard/dashboard.html -> ../hero/index.html
             window.location.href = new URL(
-                "hero/index.html",
-                getProjectBase()
+                "../hero/index.html",
+                window.location.href
             ).href;
 
             return;
@@ -102,12 +84,12 @@ function openFeature(feature) {
 
     if (selectedFeature === "mock interview") {
 
-        const mockInterviewURL = new URL(
-            "mock-interview/mock.html",
-            getProjectBase()
-        );
-
-        window.location.href = mockInterviewURL.href;
+        // dashboard/dashboard.html -> ../mock-interview/mock.html
+        // If your mock folder has a different name, change it here.
+        window.location.href = new URL(
+            "../mock-interview/mock.html",
+            window.location.href
+        ).href;
 
         return;
 
