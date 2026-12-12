@@ -1,0 +1,264 @@
+:root {
+    --green: #173E32;
+    --green-light: #245844;
+    --cream: #F7F5EC;
+    --gold: #C5A66A;
+    --dark: #17221D;
+    --white: #FFFFFF;
+    --gray: #777F79;
+    --border: #E5E5DC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    color: var(--dark);
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.back-link {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 65px auto;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #E8EEE9;
+    color: var(--green);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 5vw, 48px);
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CATEGORIES */
+
+.categories-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 38px;
+}
+
+.section-heading {
+    margin-bottom: 27px;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* CATEGORY CARD */
+
+.category-card {
+    text-decoration: none;
+    color: inherit;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    transition: 0.25s ease;
+}
+
+a.category-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(23, 62, 50, 0.07);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.card-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.category-card h3 {
+    color: var(--green);
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.card-action {
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* COMING SOON */
+
+.unavailable {
+    background: #FCFBF7;
+}
+
+.coming-soon {
+    margin-top: auto;
+    color: var(--gray);
+    background: var(--cream);
+    padding: 7px 11px;
+    width: fit-content;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .container {
+        margin: 40px auto;
+    }
+
+    .categories-section {
+        padding: 22px 17px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        min-height: 240px;
+    }
+
+}
