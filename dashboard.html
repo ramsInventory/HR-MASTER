@@ -1,19 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>HR MASTER | Dashboard</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Dashboard CSS -->
     <link rel="stylesheet" href="dashboard.css">
 </head>
 
@@ -21,7 +18,6 @@
 
     <div class="dashboard-container">
 
-        <!-- HEADER -->
         <header class="header">
 
             <a href="#" class="brand">
@@ -43,7 +39,6 @@
 
         <main>
 
-            <!-- WELCOME SECTION -->
             <section class="welcome-section">
 
                 <div class="welcome-content">
@@ -68,7 +63,6 @@
             </section>
 
 
-            <!-- DASHBOARD OPTIONS -->
             <section class="options-section">
 
                 <div class="section-heading">
@@ -87,14 +81,12 @@
                 <div class="options-grid">
 
                     <!-- AI ASSISTANT -->
+
                     <article class="option-card">
 
                         <div class="card-top">
-
                             <div class="card-icon">✧</div>
-
                             <span class="card-number">01</span>
-
                         </div>
 
                         <span class="card-label">
@@ -110,6 +102,7 @@
 
                         <button
                             class="card-button"
+                            type="button"
                             onclick="openFeature('AI Assistant')">
 
                             Explore Assistant <span>→</span>
@@ -120,14 +113,12 @@
 
 
                     <!-- MOCK INTERVIEW -->
+
                     <article class="option-card">
 
                         <div class="card-top">
-
                             <div class="card-icon">◎</div>
-
                             <span class="card-number">02</span>
-
                         </div>
 
                         <span class="card-label">
@@ -143,6 +134,7 @@
 
                         <button
                             class="card-button"
+                            type="button"
                             onclick="openFeature('Mock Interview')">
 
                             Start Practice <span>→</span>
@@ -153,14 +145,12 @@
 
 
                     <!-- INTERVIEW -->
+
                     <article class="option-card">
 
                         <div class="card-top">
-
                             <div class="card-icon">↗</div>
-
                             <span class="card-number">03</span>
-
                         </div>
 
                         <span class="card-label">
@@ -176,6 +166,7 @@
 
                         <button
                             class="card-button"
+                            type="button"
                             onclick="openFeature('Interview')">
 
                             Continue <span>→</span>
@@ -191,7 +182,6 @@
         </main>
 
 
-        <!-- FOOTER -->
         <footer class="footer">
 
             <p>© 2026 HR MASTER. All rights reserved.</p>
@@ -203,12 +193,11 @@
     </div>
 
 
-    <!-- SUPABASE LIBRARY -->
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- DASHBOARD JAVASCRIPT -->
+    <!-- Dashboard JavaScript -->
     <script src="dashboard.js"></script>
 
 </body>
-
 </html>
