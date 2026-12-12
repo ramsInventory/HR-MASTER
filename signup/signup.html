@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Master | Account</title>
+    <link rel="stylesheet" href="signup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<main class="auth-wrapper" id="authWrapper">
+
+    <!-- SIGNUP -->
+    <section class="form-panel signup-panel">
+        <div class="form-content">
+            <a href="../hero/index.html" class="brand">HR<span>MASTER</span></a>
+
+            <div class="form-heading">
+                <p class="eyebrow">START YOUR JOURNEY</p>
+                <h1>Create Account</h1>
+                <p class="sub-heading">Build your profile and prepare for your dream job.</p>
+            </div>
+
+            <form id="signupForm" novalidate>
+                <h3 class="section-title">Personal Information</h3>
+
+                <div class="field">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    <small class="error" id="fullNameError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="name@domain.com" required>
+                    <small class="error" id="emailError"></small>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" required>
+                        <small class="error" id="dobError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                        <small class="error" id="genderError"></small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" placeholder="Enter your city" required>
+                    <small class="error" id="cityError"></small>
+                </div>
+
+                <h3 class="section-title">Education Details</h3>
+
+                <div class="field">
+                    <label for="degree">Degree *</label>
+                    <input type="text" id="degree" placeholder="Example: B.Sc" required>
+                    <small class="error" id="degreeError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="department">Department *</label>
+                    <input type="text" id="department" placeholder="Example: Information Technology" required>
+                    <small class="error" id="departmentError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="college">College Name *</label>
+                    <input type="text" id="college" placeholder="Enter your college name" required>
+                    <small class="error" id="collegeError"></small>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="graduationYear">Graduation Year *</label>
+                        <input type="number" id="graduationYear" placeholder="2028" required>
+                        <small class="error" id="graduationYearError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="studyYear">Current Study Year *</label>
+                        <select id="studyYear" required>
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>5th Year</option>
+                            <option>Completed</option>
+                        </select>
+                        <small class="error" id="studyYearError"></small>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="scoreType">Score Type *</label>
+                        <select id="scoreType" required>
+                            <option value="">Select type</option>
+                            <option value="CGPA">CGPA</option>
+                            <option value="Percentage">Percentage</option>
+                        </select>
+                        <small class="error" id="scoreTypeError"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="score" id="scoreLabel">Score *</label>
+                        <input type="number" id="score" placeholder="Select score type first" disabled required>
+                        <small class="error" id="scoreError"></small>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Account Security</h3>
+
+                <div class="field">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" placeholder="Create a strong password" required>
+                    <small class="hint">8+ characters, uppercase, lowercase, number and special character.</small>
+                    <small class="error" id="passwordError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+                    <small class="error" id="confirmPasswordError"></small>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+                <p class="form-message" id="signupMessage" aria-live="polite"></p>
+
+                <p class="mobile-switch">
+                    Already have an account?
+                    <button type="button" id="mobileLogin">Sign In</button>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section class="form-panel login-panel">
+        <div class="form-content login-content">
+            <a href="../hero/index.html" class="brand">HR<span>MASTER</span></a>
+
+            <div class="form-heading">
+                <p class="eyebrow">WELCOME BACK</p>
+                <h1>Sign In</h1>
+                <p class="sub-heading">Continue your journey towards your dream career.</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="loginEmail">Email Address *</label>
+                    <input type="email" id="loginEmail" placeholder="name@domain.com" required>
+                    <small class="error" id="loginEmailError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="loginDob">Date of Birth *</label>
+                    <input type="date" id="loginDob" required>
+                    <small class="error" id="loginDobError"></small>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <small class="error" id="loginPasswordError"></small>
+                </div>
+
+                <button type="submit" class="submit-btn">Sign In</button>
+                <p class="form-message" id="loginMessage" aria-live="polite"></p>
+
+                <p class="mobile-switch">
+                    Don't have an account?
+                    <button type="button" id="mobileSignup">Create Account</button>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SLIDING SIDE PANEL -->
+    <div class="overlay-container">
+        <div class="overlay">
+
+            <!-- Visible on signup -->
+            <div class="overlay-panel overlay-right">
+                <p class="eyebrow">YOUR CAREER. YOUR FUTURE.</p>
+                <h2>Already a member?</h2>
+                <p>Sign in and continue preparing for your next opportunity.</p>
+                <button type="button" class="outline-btn" id="showLogin">Sign In</button>
+            </div>
+
+            <!-- Visible on login -->
+            <div class="overlay-panel overlay-left">
+                <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+                <h2>New to HR Master?</h2>
+                <p>Create your account and take the first step towards your dream job.</p>
+                <button type="button" class="outline-btn" id="showSignup">Create Account</button>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="signup.js"></script>
+</body>
+</html>
