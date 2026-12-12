@@ -62,3 +62,8 @@ function openFeature(feature) {
     alert(feature + " will be available soon.");
 
 }
+function openFeature(feature) {
+    if (feature === "Mock Interview") {
+        window.location.href = "../ats/ats.html";
+    }
+}
