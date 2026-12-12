@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Checker | HR MASTER</title>
+
+    <link rel="stylesheet" href="ats.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="../dashboard/dashboard.html" class="logo">
+        HR <span>MASTER</span>
+    </a>
+
+    <a href="../dashboard/dashboard.html" class="back-link">
+        ← Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">MOCK INTERVIEW · ATS</span>
+        <h1>Resume <span>ATS Checker</span></h1>
+        <p>
+            Analyse your resume, identify missing skills and improve
+            your chances of getting shortlisted.
+        </p>
+    </section>
+
+    <section class="analysis-section">
+
+        <div class="section-heading">
+            <h2>Choose Analysis Mode</h2>
+            <p>Select how you want to analyse your resume.</p>
+        </div>
+
+        <div class="mode-grid">
+
+            <button class="mode-card" id="withJD" type="button">
+                <div class="mode-icon">01</div>
+                <h3>With Job Description</h3>
+                <p>
+                    Compare your resume with a specific job description
+                    and identify matching skills and missing keywords.
+                </p>
+                <span class="mode-action">Select this mode →</span>
+            </button>
+
+            <button class="mode-card" id="withoutJD" type="button">
+                <div class="mode-icon">02</div>
+                <h3>Without Job Description</h3>
+                <p>
+                    Analyse your resume generally and understand
+                    its overall ATS readiness.
+                </p>
+                <span class="mode-action">Select this mode →</span>
+            </button>
+
+        </div>
+
+        <form id="atsForm">
+
+            <div class="upload-section">
+
+                <div class="section-heading">
+                    <h2>Upload Your Resume</h2>
+                    <p>PDF or DOCX format, maximum 5 MB.</p>
+                </div>
+
+                <label for="resumeFile" class="upload-box">
+
+                    <div class="upload-icon">↑</div>
+                    <h3>Upload Resume</h3>
+                    <p>Click here to select your resume</p>
+                    <span>Supported formats: PDF, DOCX</span>
+
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,.docx"
+                        hidden
+                    >
+
+                </label>
+
+                <div id="fileInfo" class="file-info">
+                    No file selected
+                </div>
+
+                <div id="extractionResult" class="extraction-result hidden">
+                    <h3>Resume Text Extracted</h3>
+                    <pre id="resumeTextPreview"></pre>
+                </div>
+
+            </div>
+
+            <div id="jobDescriptionSection" class="job-description hidden">
+
+                <div class="section-heading">
+                    <h2>Job Description</h2>
+                    <p>Paste the complete job description below.</p>
+                </div>
+
+                <textarea
+                    id="jobDescription"
+                    rows="7"
+                    placeholder="Paste the job description here..."
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="analyze-btn" id="analyzeBtn">
+                Analyse Resume →
+            </button>
+
+            <p id="statusMessage" class="status-message" role="status"></p>
+
+            <p class="privacy-note">
+                Your extracted resume text is sent to the AI service
+                for analysis. Do not upload documents without permission.
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- ATS RESULT -->
+
+    <section id="resultSection" class="result-section hidden">
+
+        <div class="result-heading">
+            <span class="eyebrow">ATS ANALYSIS REPORT</span>
+            <h2>Your Resume Analysis</h2>
+            <p id="resultRole"></p>
+        </div>
+
+        <div class="score-card">
+
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-inner">
+                    <strong id="resultScore">0</strong>
+                    <span>/ 100</span>
+                </div>
+            </div>
+
+            <div class="score-details">
+                <span id="resultStatus" class="result-badge"></span>
+                <h3 id="resultTitle">ATS Result</h3>
+                <p id="resultSummary"></p>
+            </div>
+
+        </div>
+
+        <div class="result-block">
+
+            <h3>Score Breakdown</h3>
+
+            <div class="metric-grid" id="metricGrid"></div>
+
+        </div>
+
+        <div class="feedback-grid">
+
+            <div class="feedback-card">
+                <h3>Strengths</h3>
+                <ul id="strengthsList"></ul>
+            </div>
+
+            <div class="feedback-card">
+                <h3>Weaknesses</h3>
+                <ul id="weaknessesList"></ul>
+            </div>
+
+            <div class="feedback-card">
+                <h3>Matched Keywords</h3>
+                <ul id="matchedKeywordsList"></ul>
+            </div>
+
+            <div class="feedback-card">
+                <h3>Missing / Useful Keywords</h3>
+                <ul id="missingKeywordsList"></ul>
+            </div>
+
+        </div>
+
+        <div class="result-block suggestions-card">
+            <h3>Improvement Suggestions</h3>
+            <ul id="suggestionsList"></ul>
+        </div>
+
+        <button type="button" id="resetBtn" class="reset-btn">
+            Analyse Another Resume
+        </button>
+
+        <p class="disclaimer">
+            ATS score is an AI-generated resume assessment, not a guarantee
+            of shortlisting or an employer's final hiring decision.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 HR MASTER. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
+<script type="module" src="ats.js"></script>
+
+</body>
+</html>
