@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Master | Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F7F5EC;
+            font-family: "DM Sans", Arial, sans-serif;
+            color: #17221D;
+        }
+
+        .dashboard {
+            width: min(90%, 750px);
+            padding: 55px 35px;
+            background: #FFFFFF;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 65px rgba(23, 62, 50, 0.12);
+        }
+
+        .brand {
+            color: #173E32;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #C5A66A;
+        }
+
+        .welcome {
+            color: #C5A66A;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #173E32;
+            font-size: clamp(30px, 6vw, 48px);
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #777F79;
+            font-size: 14px;
+        }
+
+        .logout {
+            margin-top: 35px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #173E32;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #245844;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="dashboard">
+        <div class="brand">HR<span>MASTER</span></div>
+
+        <p class="welcome">WELCOME TO YOUR DASHBOARD</p>
+
+        <h1>RAMKUMAR</h1>
+
+        <p class="description">
+            You have successfully logged in.
+        </p>
+
+        <button class="logout" id="logoutButton">Logout</button>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            "https://ijjwztisuyavzcaotats.supabase.co",
+            "sb_publishable_E2wn0QhCJEKI7GYc3pDTKA_SmrPaM3p"
+        );
+
+        async function checkLogin() {
+            const { data, error } = await supabaseClient.auth.getSession();
+
+            if (error || !data.session) {
+                window.location.replace("signup.html");
+            }
+        }
+
+        checkLogin();
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                alert("Logout failed. Please try again.");
+                return;
+            }
+
+            window.location.replace("signup.html");
+        });
+    </script>
+
+</body>
+</html>

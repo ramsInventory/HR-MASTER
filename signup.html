@@ -14,10 +14,9 @@
 
 <main class="auth-wrapper" id="authWrapper">
 
-    <!-- SIGNUP -->
     <section class="form-panel signup-panel">
         <div class="form-content">
-            <a href="../hero/index.html" class="brand">HR<span>MASTER</span></a>
+            <a href="index.html" class="brand">HR<span>MASTER</span></a>
 
             <div class="form-heading">
                 <p class="eyebrow">START YOUR JOURNEY</p>
@@ -152,10 +151,9 @@
         </div>
     </section>
 
-    <!-- LOGIN -->
     <section class="form-panel login-panel">
         <div class="form-content login-content">
-            <a href="../hero/index.html" class="brand">HR<span>MASTER</span></a>
+            <a href="index.html" class="brand">HR<span>MASTER</span></a>
 
             <div class="form-heading">
                 <p class="eyebrow">WELCOME BACK</p>
@@ -193,11 +191,8 @@
         </div>
     </section>
 
-    <!-- SLIDING SIDE PANEL -->
     <div class="overlay-container">
         <div class="overlay">
-
-            <!-- Visible on signup -->
             <div class="overlay-panel overlay-right">
                 <p class="eyebrow">YOUR CAREER. YOUR FUTURE.</p>
                 <h2>Already a member?</h2>
@@ -205,19 +200,20 @@
                 <button type="button" class="outline-btn" id="showLogin">Sign In</button>
             </div>
 
-            <!-- Visible on login -->
             <div class="overlay-panel overlay-left">
                 <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
                 <h2>New to HR Master?</h2>
                 <p>Create your account and take the first step towards your dream job.</p>
                 <button type="button" class="outline-btn" id="showSignup">Create Account</button>
             </div>
-
         </div>
     </div>
 
 </main>
 
+<!-- Supabase library must load before signup.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="signup.js"></script>
+
 </body>
 </html>

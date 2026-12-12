@@ -1,7 +1,16 @@
 
-const authWrapper = document.getElementById("authWrapper");
+const SUPABASE_URL = "https://ijjwztisuyavzcaotats.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_E2wn0QhCJEKI7GYc3pDTKA_SmrPaM3p";
 
-// PAGE TRANSITION
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const authWrapper = document.getElementById("authWrapper");
+const get = (id) => document.getElementById(id);
+
+// PAGE TRANSITIONS
 
 function showLoginPage() {
     authWrapper.classList.add("login-active");
@@ -13,15 +22,12 @@ function showSignupPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.getElementById("showLogin").addEventListener("click", showLoginPage);
-document.getElementById("showSignup").addEventListener("click", showSignupPage);
-document.getElementById("mobileLogin").addEventListener("click", showLoginPage);
-document.getElementById("mobileSignup").addEventListener("click", showSignupPage);
-
+get("showLogin").addEventListener("click", showLoginPage);
+get("showSignup").addEventListener("click", showSignupPage);
+get("mobileLogin").addEventListener("click", showLoginPage);
+get("mobileSignup").addEventListener("click", showSignupPage);
 
 // HELPERS
-
-const get = (id) => document.getElementById(id);
 
 function showError(id, message) {
     get(id + "Error").textContent = message;
@@ -81,6 +87,10 @@ function getAge(dateString) {
     return age;
 }
 
+function setButtonLoading(button, loading, normalText) {
+    button.disabled = loading;
+    button.textContent = loading ? "Please wait..." : normalText;
+}
 
 // DOB LIMITS
 
@@ -92,12 +102,8 @@ get("loginDob").max = todayString;
 const minimumDOB = new Date();
 minimumDOB.setFullYear(minimumDOB.getFullYear() - 18);
 
-const minYear = minimumDOB.getFullYear();
-const minMonth = String(minimumDOB.getMonth() + 1).padStart(2, "0");
-const minDay = String(minimumDOB.getDate()).padStart(2, "0");
-
-get("dob").max = `${minYear}-${minMonth}-${minDay}`;
-
+get("dob").max =
+    `${minimumDOB.getFullYear()}-${String(minimumDOB.getMonth() + 1).padStart(2, "0")}-${String(minimumDOB.getDate()).padStart(2, "0")}`;
 
 // CGPA / PERCENTAGE
 
@@ -129,14 +135,9 @@ get("scoreType").addEventListener("change", function () {
     }
 });
 
-
 // SIGNUP VALIDATION
 
-get("signupForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    clearMessage("signupMessage");
-
+function validateSignup() {
     const fields = [
         "fullName", "email", "dob", "gender", "city",
         "degree", "department", "college", "graduationYear",
@@ -148,24 +149,31 @@ get("signupForm").addEventListener("submit", function (event) {
 
     let valid = true;
 
-    // FULL NAME
     const fullName = get("fullName").value.trim();
+    const email = get("email").value.trim().toLowerCase();
+    const dob = get("dob").value;
+    const gender = get("gender").value;
+    const city = get("city").value.trim();
+    const degree = get("degree").value.trim();
+    const department = get("department").value.trim();
+    const college = get("college").value.trim();
+    const graduationYear = get("graduationYear").value.trim();
+    const studyYear = get("studyYear").value;
+    const scoreType = get("scoreType").value;
+    const scoreValue = get("score").value.trim();
+    const score = Number(scoreValue);
+    const password = get("password").value;
+    const confirmPassword = get("confirmPassword").value;
 
     if (fullName.length < 3 || !/^[\p{L}\s]+$/u.test(fullName)) {
         showError("fullName", "Enter at least 3 letters. Only letters and spaces allowed.");
         valid = false;
     }
 
-    // EMAIL
-    const email = get("email").value.trim().toLowerCase();
-
     if (!isValidEmail(email)) {
         showError("email", "Enter a valid email address.");
         valid = false;
     }
-
-    // DOB
-    const dob = get("dob").value;
 
     if (!isValidDate(dob)) {
         showError("dob", "Select a valid date of birth.");
@@ -178,38 +186,31 @@ get("signupForm").addEventListener("submit", function (event) {
         valid = false;
     }
 
-    // GENDER
-    if (!get("gender").value) {
+    if (!gender) {
         showError("gender", "Please select your gender.");
         valid = false;
     }
 
-    // CITY
-    if (get("city").value.trim().length < 2) {
+    if (city.length < 2) {
         showError("city", "Enter a valid city.");
         valid = false;
     }
 
-    // DEGREE
-    if (get("degree").value.trim().length < 2) {
+    if (degree.length < 2) {
         showError("degree", "Degree is required.");
         valid = false;
     }
 
-    // DEPARTMENT
-    if (get("department").value.trim().length < 2) {
+    if (department.length < 2) {
         showError("department", "Department is required.");
         valid = false;
     }
 
-    // COLLEGE
-    if (get("college").value.trim().length < 2) {
+    if (college.length < 2) {
         showError("college", "College name is required.");
         valid = false;
     }
 
-    // GRADUATION YEAR
-    const graduationYear = get("graduationYear").value.trim();
     const currentYear = new Date().getFullYear();
 
     if (
@@ -217,23 +218,14 @@ get("signupForm").addEventListener("submit", function (event) {
         Number(graduationYear) < 1990 ||
         Number(graduationYear) > currentYear + 1
     ) {
-        showError(
-            "graduationYear",
-            `Enter a year between 1990 and ${currentYear + 1}.`
-        );
+        showError("graduationYear", `Enter a year between 1990 and ${currentYear + 1}.`);
         valid = false;
     }
 
-    // STUDY YEAR
-    if (!get("studyYear").value) {
+    if (!studyYear) {
         showError("studyYear", "Select your current study year.");
         valid = false;
     }
-
-    // SCORE
-    const scoreType = get("scoreType").value;
-    const scoreValue = get("score").value.trim();
-    const score = Number(scoreValue);
 
     if (!scoreType) {
         showError("scoreType", "Select CGPA or Percentage.");
@@ -246,38 +238,54 @@ get("signupForm").addEventListener("submit", function (event) {
     } else if (scoreType === "CGPA" && (score < 0 || score > 10)) {
         showError("score", "CGPA must be between 0 and 10.");
         valid = false;
-    } else if (
-        scoreType === "Percentage" &&
-        (score < 0 || score > 100)
-    ) {
+    } else if (scoreType === "Percentage" && (score < 0 || score > 100)) {
         showError("score", "Percentage must be between 0 and 100.");
         valid = false;
     }
-
-    // PASSWORD
-    const password = get("password").value;
 
     const strongPassword =
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$/;
 
     if (!strongPassword.test(password)) {
-        showError(
-            "password",
-            "Use 8+ characters with uppercase, lowercase, number and special character."
-        );
+        showError("password", "Use 8+ characters with uppercase, lowercase, number and special character.");
         valid = false;
     }
-
-    // CONFIRM PASSWORD
-    const confirmPassword = get("confirmPassword").value;
 
     if (confirmPassword !== password) {
         showError("confirmPassword", "Passwords do not match.");
         valid = false;
     }
 
-    // VALIDATION RESULT
-    if (!valid) {
+    return {
+        valid,
+        data: {
+            fullName,
+            email,
+            dob,
+            gender,
+            city,
+            degree,
+            department,
+            college,
+            graduationYear: Number(graduationYear),
+            studyYear,
+            scoreType,
+            score
+        },
+        password
+    };
+}
+
+// SIGNUP WITH SUPABASE
+
+get("signupForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    clearMessage("signupMessage");
+
+    const result = validateSignup();
+
+    if (!result.valid) {
         showMessage(
             "signupMessage",
             "Please correct the highlighted fields.",
@@ -298,32 +306,70 @@ get("signupForm").addEventListener("submit", function (event) {
         return;
     }
 
-    // NORMALIZE INPUTS
-    get("fullName").value = fullName;
-    get("email").value = email;
-    get("city").value = get("city").value.trim();
-    get("degree").value = get("degree").value.trim();
-    get("department").value = get("department").value.trim();
-    get("college").value = get("college").value.trim();
+    const button = this.querySelector(".submit-btn");
+    setButtonLoading(button, true, "Create Account");
 
-    /*
-      FRONTEND VALIDATION ONLY.
-      Backend/database registration and duplicate email
-      checking will be implemented after database connection.
-      Passwords must never be stored in localStorage.
-    */
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: result.data.email,
+            password: result.password,
+            options: {
+                data: {
+                    full_name: result.data.fullName,
+                    dob: result.data.dob,
+                    gender: result.data.gender,
+                    city: result.data.city,
+                    degree: result.data.degree,
+                    department: result.data.department,
+                    college: result.data.college,
+                    graduation_year: result.data.graduationYear,
+                    study_year: result.data.studyYear,
+                    score_type: result.data.scoreType,
+                    score: result.data.score
+                }
+            }
+        });
 
-    showMessage(
-        "signupMessage",
-        "Validation successful! Database is not connected yet.",
-        "success"
-    );
+        if (error) throw error;
+
+        if (data.session) {
+            showMessage(
+                "signupMessage",
+                "Account created successfully! You can now sign in.",
+                "success"
+            );
+        } else {
+            showMessage(
+                "signupMessage",
+                "Account created! Check your email and confirm your account before signing in.",
+                "success"
+            );
+        }
+
+        get("signupForm").reset();
+
+        get("score").disabled = true;
+        get("scoreLabel").textContent = "Score *";
+
+    } catch (error) {
+        console.error("Signup error:", error);
+
+        let message = error.message || "Signup failed. Please try again.";
+
+        if (message.toLowerCase().includes("already registered")) {
+            message = "This email is already registered. Please sign in.";
+        }
+
+        showMessage("signupMessage", message, "error-message");
+
+    } finally {
+        setButtonLoading(button, false, "Create Account");
+    }
 });
 
+// LOGIN WITH SUPABASE
 
-// LOGIN VALIDATION
-
-get("loginForm").addEventListener("submit", function (event) {
+get("loginForm").addEventListener("submit", async function (event) {
     event.preventDefault();
 
     clearMessage("loginMessage");
@@ -352,25 +398,51 @@ get("loginForm").addEventListener("submit", function (event) {
     }
 
     if (!valid) {
-        showMessage(
-            "loginMessage",
-            "Please correct the highlighted fields.",
-            "error-message"
-        );
+        showMessage("loginMessage", "Please correct the highlighted fields.", "error-message");
         return;
     }
 
-    get("loginEmail").value = email;
+    const button = this.querySelector(".submit-btn");
+    setButtonLoading(button, true, "Sign In");
 
-    /*
-      Login authentication will be connected to the backend.
-      DOB is collected as requested, but is not used as
-      a replacement for password authentication.
-    */
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
 
-    showMessage(
-        "loginMessage",
-        "Input validation successful! Login is not connected yet.",
-        "success"
-    );
+        if (error) throw error;
+
+        // Verify DOB against the signed-in user's own profile.
+        const { data: profile, error: profileError } = await supabaseClient
+            .from("profiles")
+            .select("dob")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError || !profile) {
+            await supabaseClient.auth.signOut();
+            throw new Error("Student profile not found. Please contact support.");
+        }
+
+        if (profile.dob !== dob) {
+            await supabaseClient.auth.signOut();
+            showError("loginDob", "Date of birth does not match our records.");
+            throw new Error("Login details do not match.");
+        }
+
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        if (error.message !== "Login details do not match.") {
+            showMessage("loginMessage", error.message || "Login failed. Check your details.", "error-message");
+        } else {
+            showMessage("loginMessage", error.message, "error-message");
+        }
+
+    } finally {
+        setButtonLoading(button, false, "Sign In");
+    }
 });
