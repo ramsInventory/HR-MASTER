@@ -1,6 +1,4 @@
-// ===================================
 // SUPABASE CONNECTION
-// ===================================
 
 const SUPABASE_URL =
     "https://ijjwztisuyavzcaotats.supabase.co";
@@ -8,16 +6,13 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_E2wn0QhCJEKI7GYc3pDTKA_SmrPaM3p";
 
-
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
 
 
-// ===================================
 // LOAD LOGGED-IN USER
-// ===================================
 
 async function loadDashboardUser() {
 
@@ -28,40 +23,20 @@ async function loadDashboardUser() {
             error
         } = await supabaseClient.auth.getUser();
 
-
         if (error || !user) {
 
-            // dashboard/dashboard.html -> ../hero/index.html
-            window.location.href = new URL(
-                "../hero/index.html",
-                window.location.href
-            ).href;
-
+            window.location.href = "hero/index.html";
             return;
 
         }
 
-
         const name =
             user.user_metadata?.full_name || "Student";
 
+        document.getElementById("userName").textContent = name;
 
-        const userNameElement =
-            document.getElementById("userName");
-
-        const avatarElement =
-            document.querySelector(".user-avatar");
-
-
-        if (userNameElement) {
-            userNameElement.textContent = name;
-        }
-
-        if (avatarElement) {
-            avatarElement.textContent =
-                name.charAt(0).toUpperCase();
-        }
-
+        document.querySelector(".user-avatar").textContent =
+            name.charAt(0).toUpperCase();
 
     } catch (error) {
 
@@ -72,43 +47,27 @@ async function loadDashboardUser() {
 }
 
 
-// ===================================
 // DASHBOARD NAVIGATION
-// ===================================
 
 function openFeature(feature) {
 
-    const selectedFeature =
-        String(feature).trim().toLowerCase();
+    if (feature === "Mock Interview") {
 
-
-    if (selectedFeature === "mock interview") {
-
-        // dashboard/dashboard.html -> ../mock-interview/mock.html
-        // If your mock folder has a different name, change it here.
-        window.location.href = new URL(
-            "../mock-interview/mock.html",
-            window.location.href
-        ).href;
-
+        window.location.href = "mock.html";
         return;
 
     }
 
-
-    if (selectedFeature === "ai assistant") {
+    if (feature === "AI Assistant") {
 
         alert("AI Assistant will be available soon.");
-
         return;
 
     }
 
-
-    if (selectedFeature === "interview") {
+    if (feature === "Interview") {
 
         alert("Interview will be available soon.");
-
         return;
 
     }
@@ -116,12 +75,11 @@ function openFeature(feature) {
 }
 
 
-// Make function available to HTML onclick
+// MAKE FUNCTION AVAILABLE TO HTML
+
 window.openFeature = openFeature;
 
 
-// ===================================
 // START DASHBOARD
-// ===================================
 
 loadDashboardUser();
