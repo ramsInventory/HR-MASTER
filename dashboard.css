@@ -44,16 +44,23 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
+/* BRAND LOGO */
+
 .brand {
-    color: var(--green);
+    display: flex;
+    align-items: center;
+    width: 230px;
+    height: 76px;
+    flex-shrink: 0;
     text-decoration: none;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 1px;
 }
 
-.brand span {
-    color: var(--gold);
+.brand-logo {
+    width: 100%;
+    max-height: 72px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
 }
 
 .header-right {
@@ -265,6 +272,7 @@ body {
 /* RESPONSIVE */
 
 @media (max-width: 850px) {
+
     .dashboard-container {
         padding: 0 30px;
     }
@@ -279,6 +287,7 @@ body {
 }
 
 @media (max-width: 600px) {
+
     body {
         padding: 12px;
     }
@@ -290,6 +299,30 @@ body {
 
     .header {
         height: 75px;
+    }
+
+    /* MOBILE LOGO */
+
+    .brand {
+        width: 145px;
+        height: 60px;
+    }
+
+    .brand-logo {
+        max-height: 55px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .welcome-text {
+        font-size: 10px;
+    }
+
+    .user-avatar {
+        width: 34px;
+        height: 34px;
     }
 
     .welcome-section {

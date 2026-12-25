@@ -1,3 +1,4 @@
+
 // ===================================
 // SUPABASE CONNECTION
 // ===================================
@@ -32,8 +33,6 @@ async function loadDashboardUser() {
         // USER SESSION CHECK
 
         if (error || !user) {
-
-            // Root dashboard.html → root index.html
 
             window.location.href = "index.html";
 
