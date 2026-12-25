@@ -40,8 +40,20 @@ body {
     height: 90px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--gold);
 }
 
 .header-right {
@@ -78,13 +90,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
     min-height: 220px;
-}
-
-.welcome-content {
-    flex: 1 1 auto;
-    min-width: 0;
 }
 
 .eyebrow {
@@ -106,32 +112,21 @@ body {
 
 .description {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255,255,255,0.78);
     line-height: 1.8;
     max-width: 490px;
 }
 
-/* LOGO INSIDE GREEN BOX */
-
-.welcome-logo-card {
-    width: 310px;
-    max-width: 38%;
-    flex: 0 0 310px;
-    padding: 13px 15px;
-    background: var(--cream);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-.welcome-logo {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+.welcome-decoration {
+    width: 105px;
+    height: 105px;
+    border: 1px solid rgba(197,166,106,0.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 60px;
+    flex-shrink: 0;
 }
 
 /* OPTIONS */
@@ -177,7 +172,7 @@ body {
 .option-card:hover {
     border-color: var(--gold);
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(23, 62, 50, 0.08);
+    box-shadow: 0 12px 30px rgba(23,62,50,0.08);
 }
 
 .card-top {
@@ -282,17 +277,6 @@ body {
     .welcome-content h1 {
         font-size: 30px;
     }
-
-    .welcome-section {
-        padding: 35px 30px;
-        gap: 22px;
-    }
-
-    .welcome-logo-card {
-        width: 270px;
-        flex-basis: 270px;
-        max-width: 40%;
-    }
 }
 
 @media (max-width: 600px) {
@@ -313,21 +297,14 @@ body {
     .welcome-section {
         margin-top: 25px;
         padding: 28px 22px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
     }
 
     .welcome-content h1 {
         font-size: 27px;
     }
 
-    .welcome-logo-card {
-        width: 260px;
-        max-width: 100%;
-        flex: 0 1 auto;
-        align-self: flex-end;
-        padding: 10px 12px;
+    .welcome-decoration {
+        display: none;
     }
 
     .options-section {
