@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mock Interview | HR MASTER</title>
+    <title>ATS Resume Checker | HR MASTER</title>
 
     <link rel="stylesheet" href="mock.css">
 
@@ -18,233 +19,110 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <div class="dashboard-layout">
 
-    <header class="navbar">
+        <!-- SIDEBAR -->
 
-        <a href="dashboard.html" class="logo">
-            HR <span>MASTER</span>
-        </a>
+        <aside class="sidebar">
 
-        <a href="dashboard.html" class="back-link">
-            ← Dashboard
-        </a>
+            <a href="dashboard.html" class="sidebar-logo">
+                HR <span>MASTER</span>
+            </a>
 
-    </header>
+            <div class="sidebar-divider"></div>
 
+            <p class="sidebar-heading">MAIN MENU</p>
 
-    <!-- MAIN CONTENT -->
+            <nav class="sidebar-nav">
 
-    <main class="container">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                    <span class="nav-arrow">→</span>
+                </a>
 
-        <!-- HERO -->
+                <a href="ats.html" class="nav-link active">
+                    <span class="nav-icon">▤</span>
+                    <span>ATS Resume Checker</span>
+                    <span class="nav-arrow">→</span>
+                </a>
 
-        <section class="hero">
+            </nav>
 
-            <span class="eyebrow">
-                PRACTICE & PREPARE
-            </span>
-
-            <h1>
-                Mock <span>Interview</span>
-            </h1>
-
-            <p>
-                Choose a category and start preparing for your
-                recruitment journey.
-            </p>
-
-        </section>
-
-
-        <!-- CATEGORIES -->
-
-        <section class="categories-section">
-
-            <div class="section-heading">
-
-                <h2>Select Your Category</h2>
-
-                <p>
-                    Select one category to start your practice.
-                </p>
-
+            <div class="sidebar-bottom">
+                <div class="sidebar-divider"></div>
+                <p>© 2026 HR MASTER</p>
             </div>
 
+        </aside>
 
-            <div class="category-grid">
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+                    <span class="eyebrow">PRACTICE & PREPARE</span>
+                    <h1>Mock <span>Interview</span></h1>
+                    <p>Improve your resume and prepare for your career journey.</p>
+                </div>
+
+                <a href="dashboard.html" class="dashboard-button">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+            </header>
 
 
-                <!-- 01 ATS -->
+            <!-- ATS SECTION -->
 
-                <a href="ats.html"
-                   class="category-card"
-                   id="atsCard">
+            <section class="ats-section">
 
-                    <div class="card-top">
+                <div class="section-heading">
+                    <span class="section-label">RESUME ANALYSIS</span>
+                    <h2>ATS Resume Checker</h2>
+                    <p>
+                        Make your resume stand out. Check its ATS compatibility
+                        and discover areas that need improvement.
+                    </p>
+                </div>
 
-                        <span class="card-number">01</span>
+                <a href="ats.html" class="ats-card" id="atsCard">
 
-                        <span class="card-icon">▤</span>
+                    <div class="ats-card-top">
+
+                        <div class="ats-icon">▤</div>
+
+                        <span class="ats-number">01</span>
 
                     </div>
 
-                    <span class="card-label">
-                        RESUME ANALYSIS
-                    </span>
+                    <span class="card-label">RESUME ANALYSIS</span>
 
-                    <h3>ATS Resume Checker</h3>
+                    <h3>Check Your Resume</h3>
 
                     <p>
-                        Upload your resume, check ATS compatibility
-                        and identify areas for improvement.
+                        Upload your resume, analyze its ATS compatibility,
+                        identify missing keywords and improve your resume quality.
                     </p>
 
                     <span class="card-action">
-                        Start ATS Test →
+                        Start ATS Test <span>→</span>
                     </span>
 
                 </a>
 
+            </section>
 
-                <!-- 02 TECHNICAL -->
+        </main>
 
-                <article class="category-card unavailable">
-
-                    <div class="card-top">
-
-                        <span class="card-number">02</span>
-
-                        <span class="card-icon">⌘</span>
-
-                    </div>
-
-                    <span class="card-label">
-                        KNOWLEDGE TEST
-                    </span>
-
-                    <h3>Technical Interview</h3>
-
-                    <p>
-                        Test your technical knowledge and
-                        subject understanding.
-                    </p>
-
-                    <span class="coming-soon">
-                        Coming Soon
-                    </span>
-
-                </article>
-
-
-                <!-- 03 HR -->
-
-                <article class="category-card unavailable">
-
-                    <div class="card-top">
-
-                        <span class="card-number">03</span>
-
-                        <span class="card-icon">♙</span>
-
-                    </div>
-
-                    <span class="card-label">
-                        PERSONAL INTERVIEW
-                    </span>
-
-                    <h3>HR Interview</h3>
-
-                    <p>
-                        Practice common HR questions and
-                        improve your interview confidence.
-                    </p>
-
-                    <span class="coming-soon">
-                        Coming Soon
-                    </span>
-
-                </article>
-
-
-                <!-- 04 CODING -->
-
-                <article class="category-card unavailable">
-
-                    <div class="card-top">
-
-                        <span class="card-number">04</span>
-
-                        <span class="card-icon">{ }</span>
-
-                    </div>
-
-                    <span class="card-label">
-                        PROGRAMMING TEST
-                    </span>
-
-                    <h3>Coding Interview</h3>
-
-                    <p>
-                        Improve your programming and
-                        problem-solving skills.
-                    </p>
-
-                    <span class="coming-soon">
-                        Coming Soon
-                    </span>
-
-                </article>
-
-
-                <!-- 05 COMMUNICATION -->
-
-                <article class="category-card unavailable">
-
-                    <div class="card-top">
-
-                        <span class="card-number">05</span>
-
-                        <span class="card-icon">◉</span>
-
-                    </div>
-
-                    <span class="card-label">
-                        SOFT SKILLS
-                    </span>
-
-                    <h3>Communication</h3>
-
-                    <p>
-                        Improve your communication and
-                        professional speaking skills.
-                    </p>
-
-                    <span class="coming-soon">
-                        Coming Soon
-                    </span>
-
-                </article>
-
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>© 2026 HR MASTER. All rights reserved.</p>
-
-    </footer>
-
+    </div>
 
     <script src="mock.js"></script>
 
 </body>
-
 </html>
+```
