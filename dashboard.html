@@ -9,212 +9,138 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="./dashboard.css">
 </head>
-
 <body>
 
-    <div class="dashboard-container">
+<div class="dashboard-container">
 
-        <!-- HEADER -->
+    <header class="header">
+        <div class="header-right">
+            <span class="welcome-text">
+                Welcome Back, <span id="userName">Student</span>
+            </span>
+            <div class="user-avatar">U</div>
+        </div>
+    </header>
 
-        <header class="header">
+    <main>
 
-            <a href="#" class="brand" aria-label="HR-MASTER">
+        <section class="welcome-section">
 
-                <img
-                    src="assets/images/hr-master-logo.png"
-                    alt="HR-MASTER Logo"
-                    class="brand-logo"
-                >
+            <div class="welcome-content">
+                <p class="eyebrow">YOUR CAREER JOURNEY</p>
 
-            </a>
+                <h1>
+                    Welcome to <span>HR MASTER.</span>
+                </h1>
 
-            <div class="header-right">
-
-                <span class="welcome-text">
-                    Welcome Back, <span id="userName">Student</span>
-                </span>
-
-                <div class="user-avatar">U</div>
-
+                <p class="description">
+                    Your journey towards career success starts here.
+                    Explore your opportunities and take the next step.
+                </p>
             </div>
 
-        </header>
+            <!-- LOGO INSIDE GREEN BOX -->
+            <div class="welcome-logo-card">
+                <img
+                    src="./assets/images/hr-master-logo.png"
+                    alt="HR-MASTER — Learn, Prepare, Achieve"
+                    class="welcome-logo"
+                    width="1413"
+                    height="409"
+                    fetchpriority="high"
+                >
+            </div>
 
+        </section>
 
-        <main>
+        <section class="options-section">
 
-            <!-- WELCOME SECTION -->
+            <div class="section-heading">
+                <p class="eyebrow">GET STARTED</p>
+                <h2>What would you like to do?</h2>
+                <p>Select an option to continue your journey.</p>
+            </div>
 
-            <section class="welcome-section">
+            <div class="options-grid">
 
-                <div class="welcome-content">
+                <article class="option-card">
+                    <div class="card-top">
+                        <div class="card-icon">✧</div>
+                        <span class="card-number">01</span>
+                    </div>
 
-                    <p class="eyebrow">YOUR CAREER JOURNEY</p>
-
-                    <h1>
-                        Welcome to <span>HR MASTER.</span>
-                    </h1>
-
-                    <p class="description">
-                        Your journey towards career success starts here.
-                        Explore your opportunities and take the next step.
-                    </p>
-
-                </div>
-
-                <div class="welcome-decoration">
-                    <span>✦</span>
-                </div>
-
-            </section>
-
-
-            <!-- OPTIONS SECTION -->
-
-            <section class="options-section">
-
-                <div class="section-heading">
-
-                    <p class="eyebrow">GET STARTED</p>
-
-                    <h2>What would you like to do?</h2>
+                    <span class="card-label">AI POWERED SUPPORT</span>
+                    <h3>AI Assistant</h3>
 
                     <p>
-                        Select an option to continue your journey.
+                        Get career guidance, clear your doubts and
+                        receive intelligent assistance.
                     </p>
 
-                </div>
+                    <button class="card-button" type="button"
+                        onclick="openFeature('AI Assistant')">
+                        Explore Assistant <span>→</span>
+                    </button>
+                </article>
 
+                <article class="option-card">
+                    <div class="card-top">
+                        <div class="card-icon">◎</div>
+                        <span class="card-number">02</span>
+                    </div>
 
-                <div class="options-grid">
+                    <span class="card-label">PRACTICE &amp; PREPARE</span>
+                    <h3>Mock Interview</h3>
 
-                    <!-- AI ASSISTANT -->
+                    <p>
+                        Practice interview questions and build
+                        confidence before your actual interview.
+                    </p>
 
-                    <article class="option-card">
+                    <button class="card-button" type="button"
+                        onclick="openFeature('Mock Interview')">
+                        Start Practice <span>→</span>
+                    </button>
+                </article>
 
-                        <div class="card-top">
-                            <div class="card-icon">✧</div>
-                            <span class="card-number">01</span>
-                        </div>
+                <article class="option-card">
+                    <div class="card-top">
+                        <div class="card-icon">↗</div>
+                        <span class="card-number">03</span>
+                    </div>
 
-                        <span class="card-label">
-                            AI POWERED SUPPORT
-                        </span>
+                    <span class="card-label">RECRUITMENT PROCESS</span>
+                    <h3>Interview</h3>
 
-                        <h3>AI Assistant</h3>
+                    <p>
+                        Continue to the interview process and
+                        explore your recruitment opportunities.
+                    </p>
 
-                        <p>
-                            Get career guidance, clear your doubts and
-                            receive intelligent assistance.
-                        </p>
+                    <button class="card-button" type="button"
+                        onclick="openFeature('Interview')">
+                        Continue <span>→</span>
+                    </button>
+                </article>
 
-                        <button
-                            class="card-button"
-                            type="button"
-                            onclick="openFeature('AI Assistant')">
+            </div>
+        </section>
 
-                            Explore Assistant <span>→</span>
+    </main>
 
-                        </button>
+    <footer class="footer">
+        <p>© 2026 HR MASTER. All rights reserved.</p>
+        <span>BUILD YOUR CAREER WITH CONFIDENCE</span>
+    </footer>
 
-                    </article>
+</div>
 
-
-                    <!-- MOCK INTERVIEW -->
-
-                    <article class="option-card">
-
-                        <div class="card-top">
-                            <div class="card-icon">◎</div>
-                            <span class="card-number">02</span>
-                        </div>
-
-                        <span class="card-label">
-                            PRACTICE & PREPARE
-                        </span>
-
-                        <h3>Mock Interview</h3>
-
-                        <p>
-                            Practice interview questions and build
-                            confidence before your actual interview.
-                        </p>
-
-                        <button
-                            class="card-button"
-                            type="button"
-                            onclick="openFeature('Mock Interview')">
-
-                            Start Practice <span>→</span>
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- INTERVIEW -->
-
-                    <article class="option-card">
-
-                        <div class="card-top">
-                            <div class="card-icon">↗</div>
-                            <span class="card-number">03</span>
-                        </div>
-
-                        <span class="card-label">
-                            RECRUITMENT PROCESS
-                        </span>
-
-                        <h3>Interview</h3>
-
-                        <p>
-                            Continue to the interview process and
-                            explore your recruitment opportunities.
-                        </p>
-
-                        <button
-                            class="card-button"
-                            type="button"
-                            onclick="openFeature('Interview')">
-
-                            Continue <span>→</span>
-
-                        </button>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-        </main>
-
-
-        <!-- FOOTER -->
-
-        <footer class="footer">
-
-            <p>© 2026 HR MASTER. All rights reserved.</p>
-
-            <span>BUILD YOUR CAREER WITH CONFIDENCE</span>
-
-        </footer>
-
-    </div>
-
-
-    <!-- SUPABASE -->
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- DASHBOARD JAVASCRIPT -->
-
-    <script src="dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./dashboard.js"></script>
 
 </body>
 </html>

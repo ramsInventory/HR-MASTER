@@ -1,14 +1,9 @@
 
-// ===================================
-// SUPABASE CONNECTION
-// ===================================
-
 const SUPABASE_URL =
     "https://ijjwztisuyavzcaotats.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_E2wn0QhCJEKI7GYc3pDTKA_SmrPaM3p";
-
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -16,9 +11,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-// ===================================
 // LOAD LOGGED-IN USER
-// ===================================
 
 async function loadDashboardUser() {
 
@@ -29,31 +22,21 @@ async function loadDashboardUser() {
             error
         } = await supabaseClient.auth.getUser();
 
-
-        // USER SESSION CHECK
-
         if (error || !user) {
 
             window.location.href = "index.html";
-
             return;
 
         }
 
-
-        // USER NAME
-
         const name =
             user.user_metadata?.full_name || "Student";
-
 
         const userNameElement =
             document.getElementById("userName");
 
-
         const avatarElement =
             document.querySelector(".user-avatar");
-
 
         if (userNameElement) {
 
@@ -61,14 +44,12 @@ async function loadDashboardUser() {
 
         }
 
-
         if (avatarElement) {
 
             avatarElement.textContent =
                 name.charAt(0).toUpperCase();
 
         }
-
 
     } catch (error) {
 
@@ -79,48 +60,30 @@ async function loadDashboardUser() {
 }
 
 
-// ===================================
 // DASHBOARD BUTTON NAVIGATION
-// ===================================
 
 function openFeature(feature) {
 
     const selectedFeature =
         String(feature).trim().toLowerCase();
 
-
-    // MOCK INTERVIEW → CATEGORY PAGE
-
     if (selectedFeature === "mock interview") {
 
         window.location.href = "mock.html";
-
         return;
 
     }
-
-
-    // AI ASSISTANT
 
     if (selectedFeature === "ai assistant") {
 
-        alert(
-            "AI Assistant will be available soon."
-        );
-
+        alert("AI Assistant will be available soon.");
         return;
 
     }
 
-
-    // INTERVIEW
-
     if (selectedFeature === "interview") {
 
-        alert(
-            "Interview will be available soon."
-        );
-
+        alert("Interview will be available soon.");
         return;
 
     }
@@ -128,15 +91,11 @@ function openFeature(feature) {
 }
 
 
-// ===================================
-// CONNECT HTML BUTTON TO JAVASCRIPT
-// ===================================
+// CONNECT HTML BUTTONS
 
 window.openFeature = openFeature;
 
 
-// ===================================
 // START DASHBOARD
-// ===================================
 
 loadDashboardUser();
