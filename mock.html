@@ -1,20 +1,20 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ATS Resume Checker | HR MASTER</title>
-
-    <link rel="stylesheet" href="mock.css">
+    <meta name="theme-color" content="#17221d">
+    <title>Mock Interview | HR MASTER</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mock.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
+    <!-- Required libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
 </head>
 
 <body>
@@ -22,98 +22,476 @@
     <div class="dashboard-layout">
 
         <!-- SIDEBAR -->
-
         <aside class="sidebar">
 
-            <a href="dashboard.html" class="sidebar-logo">
+            <a class="sidebar-brand" href="dashboard.html">
                 HR <span>MASTER</span>
             </a>
 
-            <div class="sidebar-divider"></div>
+            <div class="sidebar-label">MAIN MENU</div>
 
-            <p class="sidebar-heading">MAIN MENU</p>
+            <nav class="sidebar-nav" aria-label="Main navigation">
 
-            <nav class="sidebar-nav">
-
-                <a href="dashboard.html" class="nav-link">
-                    <span class="nav-icon">⌂</span>
+                <a class="nav-link" href="dashboard.html">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
                     <span>Dashboard</span>
-                    <span class="nav-arrow">→</span>
                 </a>
 
-                <a href="ats.html" class="nav-link active">
-                    <span class="nav-icon">▤</span>
+                <button class="nav-link active" type="button" id="sidebarAtsBtn">
+                    <span class="nav-icon document-icon" aria-hidden="true">▤</span>
                     <span>ATS Resume Checker</span>
-                    <span class="nav-arrow">→</span>
-                </a>
+                    <span class="nav-arrow" aria-hidden="true">→</span>
+                </button>
 
             </nav>
 
-            <div class="sidebar-bottom">
-                <div class="sidebar-divider"></div>
-                <p>© 2026 HR MASTER</p>
-            </div>
+            <div class="sidebar-footer">© 2026 HR MASTER</div>
 
         </aside>
 
 
         <!-- MAIN CONTENT -->
-
         <main class="main-content">
 
-            <header class="page-header">
+            <!-- MOCK INTERVIEW HOME -->
+            <section class="page-view" id="mockHomeView">
 
-                <div>
-                    <span class="eyebrow">PRACTICE & PREPARE</span>
-                    <h1>Mock <span>Interview</span></h1>
-                    <p>Improve your resume and prepare for your career journey.</p>
+                <header class="page-header">
+
+                    <div>
+                        <span class="page-eyebrow">PRACTICE &amp; PREPARE</span>
+                        <h1>Mock Interview</h1>
+                        <p>Improve your resume and prepare for your career journey.</p>
+                    </div>
+
+                    <a class="dashboard-button" href="dashboard.html">
+                        <span aria-hidden="true">⌂</span>
+                        Dashboard
+                    </a>
+
+                </header>
+
+
+                <div class="mock-content">
+
+                    <div class="content-heading">
+                        <span class="page-eyebrow">RESUME ANALYSIS</span>
+                        <h2>ATS Resume Checker</h2>
+                        <p>
+                            Make your resume stand out. Check its ATS compatibility
+                            and discover areas that need improvement.
+                        </p>
+                    </div>
+
+
+                    <article class="ats-launch-card">
+
+                        <div class="launch-card-top">
+                            <div class="launch-card-icon" aria-hidden="true">▤</div>
+                            <span class="launch-card-number">01</span>
+                        </div>
+
+                        <span class="card-eyebrow">RESUME ANALYSIS</span>
+
+                        <h3>Check Your Resume</h3>
+
+                        <p>
+                            Upload your resume, analyse its ATS readiness,
+                            identify strengths and find ways to improve it.
+                        </p>
+
+                        <button type="button" class="launch-link" id="startAtsBtn">
+                            Start ATS Test <span aria-hidden="true">→</span>
+                        </button>
+
+                    </article>
+
                 </div>
 
-                <a href="dashboard.html" class="dashboard-button">
-                    <span>⌂</span>
-                    Dashboard
-                </a>
-
-            </header>
+            </section>
 
 
-            <!-- ATS SECTION -->
+            <!-- ATS VIEW -->
+            <section class="page-view ats-view hidden" id="atsView">
 
-            <section class="ats-section">
+                <header class="ats-page-header">
 
-                <div class="section-heading">
-                    <span class="section-label">RESUME ANALYSIS</span>
-                    <h2>ATS Resume Checker</h2>
-                    <p>
-                        Make your resume stand out. Check its ATS compatibility
-                        and discover areas that need improvement.
-                    </p>
-                </div>
+                    <div>
+                        <span class="jarvis-kicker">
+                            <span class="status-light"></span>
+                            J.A.R.V.I.S. · RESUME INTELLIGENCE
+                        </span>
 
-                <a href="ats.html" class="ats-card" id="atsCard">
+                        <h1>ATS <span>Resume Scanner</span></h1>
 
-                    <div class="ats-card-top">
+                        <p>Your resume analysis command centre.</p>
+                    </div>
 
-                        <div class="ats-icon">▤</div>
 
-                        <span class="ats-number">01</span>
+                    <div class="ats-header-actions">
+
+                        <button type="button" class="history-button" id="historyBtn">
+                            <span aria-hidden="true">◷</span>
+                            History
+                        </button>
+
+                        <button type="button" class="back-button" id="backToMockBtn">
+                            ← Back
+                        </button>
 
                     </div>
 
-                    <span class="card-label">RESUME ANALYSIS</span>
+                </header>
 
-                    <h3>Check Your Resume</h3>
 
-                    <p>
-                        Upload your resume, analyze its ATS compatibility,
-                        identify missing keywords and improve your resume quality.
-                    </p>
+                <!-- ATS WORKSPACE -->
+                <div id="atsWorkspace" class="ats-workspace">
 
-                    <span class="card-action">
-                        Start ATS Test <span>→</span>
-                    </span>
 
-                </a>
+                    <!-- JARVIS SYSTEM STATUS -->
+                    <div class="reactor-banner">
+
+                        <div class="reactor-mini" aria-hidden="true">
+                            <span class="reactor-mini-core"></span>
+                            <span class="reactor-mini-orbit orbit-one"></span>
+                            <span class="reactor-mini-orbit orbit-two"></span>
+                        </div>
+
+                        <div class="reactor-banner-copy">
+
+                            <span class="reactor-label">SYSTEM STATUS</span>
+
+                            <strong id="jarvisStatus">
+                                Systems ready. Awaiting resume input.
+                            </strong>
+
+                            <p>
+                                Choose a scan protocol to initialise your resume analysis.
+                            </p>
+
+                        </div>
+
+                        <div class="banner-corner-code">HRM / ATS-01</div>
+
+                    </div>
+
+
+                    <!-- ANALYSIS MODE -->
+                    <section class="mode-section" id="modeSection">
+
+                        <div class="ats-section-heading">
+
+                            <div>
+                                <span class="ats-overline">01 / SCAN PROTOCOL</span>
+                                <h2>Choose Analysis Mode</h2>
+                                <p>Select how JARVIS should evaluate your resume.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="mode-grid">
+
+                            <button class="mode-card" id="withJD" type="button" aria-pressed="false">
+
+                                <span class="mode-number">01</span>
+                                <span class="mode-symbol" aria-hidden="true">⌕</span>
+
+                                <span class="mode-card-title">
+                                    With Job Description
+                                </span>
+
+                                <span class="mode-card-copy">
+                                    Compare your resume against a specific role
+                                    and its requirements.
+                                </span>
+
+                                <span class="mode-select">
+                                    SELECT PROTOCOL <b>↗</b>
+                                </span>
+
+                            </button>
+
+
+                            <button class="mode-card" id="withoutJD" type="button" aria-pressed="false">
+
+                                <span class="mode-number">02</span>
+                                <span class="mode-symbol" aria-hidden="true">◎</span>
+
+                                <span class="mode-card-title">
+                                    Without Job Description
+                                </span>
+
+                                <span class="mode-card-copy">
+                                    Run a general ATS readiness assessment
+                                    of your resume.
+                                </span>
+
+                                <span class="mode-select">
+                                    SELECT PROTOCOL <b>↗</b>
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RESUME UPLOAD FORM -->
+                    <form id="atsForm" class="ats-form" novalidate>
+
+                        <section class="upload-section hidden" id="uploadSection">
+
+                            <div class="ats-section-heading upload-heading">
+
+                                <div>
+                                    <span class="ats-overline">02 / INPUT</span>
+                                    <h2>Upload Your Resume</h2>
+                                    <p>PDF or DOCX · Maximum file size 5 MB.</p>
+                                </div>
+
+                                <span class="input-ready-tag">
+                                    <span></span> INPUT READY
+                                </span>
+
+                            </div>
+
+
+                            <!-- JOB DESCRIPTION -->
+                            <div class="job-description hidden" id="jobDescriptionSection">
+
+                                <label class="field-label" for="jobDescription">
+                                    JOB DESCRIPTION
+                                </label>
+
+                                <textarea
+                                    id="jobDescription"
+                                    rows="5"
+                                    placeholder="Paste the job description here..."
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- UPLOAD AREA -->
+                            <label for="resumeFile" class="upload-box" id="uploadBox">
+
+                                <span class="upload-reactor" aria-hidden="true">
+                                    <span>↑</span>
+                                </span>
+
+                                <strong>Drop your resume here</strong>
+
+                                <span class="upload-help">
+                                    or click to browse your device
+                                </span>
+
+                                <span class="upload-format">
+                                    SUPPORTED: PDF / DOCX
+                                </span>
+
+                                <input
+                                    type="file"
+                                    id="resumeFile"
+                                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                    hidden
+                                >
+
+                            </label>
+
+
+                            <!-- FILE INFORMATION -->
+                            <div class="file-info" id="fileInfo" aria-live="polite">
+                                <span class="file-info-dot"></span>
+                                <span>No file selected</span>
+                            </div>
+
+
+                            <!-- ANALYSE BUTTON -->
+                            <button type="submit" class="analyze-btn" id="analyzeBtn">
+
+                                <span class="button-reactor" aria-hidden="true">◉</span>
+                                INITIATE ATS SCAN
+                                <span aria-hidden="true">→</span>
+
+                            </button>
+
+
+                            <p
+                                id="statusMessage"
+                                class="status-message"
+                                role="status"
+                                aria-live="polite">
+                            </p>
+
+
+                            <p class="privacy-note">
+                                Your extracted resume text is sent to HR MASTER's
+                                AI analysis service. Do not upload documents without permission.
+                            </p>
+
+                        </section>
+
+                    </form>
+
+
+                    <!-- ATS RESULTS -->
+                    <section id="resultSection" class="result-section hidden" aria-live="polite">
+
+                        <div class="result-topline">
+
+                            <div>
+                                <span class="ats-overline">03 / SCAN COMPLETE</span>
+                                <h2>Analysis Report</h2>
+                            </div>
+
+                            <span class="result-live-tag">
+                                <span></span> REPORT GENERATED
+                            </span>
+
+                        </div>
+
+
+                        <!-- JARVIS SCORE HUD -->
+                        <div class="result-hero-card">
+
+                            <div class="score-hud" id="scoreCircle" style="--score-percent: 0%">
+
+                                <span class="hud-tick tick-a"></span>
+                                <span class="hud-tick tick-b"></span>
+                                <span class="hud-tick tick-c"></span>
+                                <span class="hud-tick tick-d"></span>
+
+                                <span class="hud-ring ring-outer"></span>
+                                <span class="hud-ring ring-middle"></span>
+                                <span class="hud-ring ring-inner"></span>
+
+                                <span class="hud-core-glow"></span>
+
+                                <div class="score-inner">
+
+                                    <span class="score-caption">ATS SCORE</span>
+
+                                    <strong id="resultScore">0</strong>
+
+                                    <span class="score-denominator">/ 100</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="score-details">
+
+                                <span id="resultStatus" class="result-badge">
+                                    PENDING
+                                </span>
+
+                                <h3 id="resultTitle">
+                                    Resume scan complete
+                                </h3>
+
+                                <p id="resultSummary" class="hidden">
+                                    Your resume assessment is ready.
+                                </p>
+
+                                <div class="pass-threshold">
+                                    <span>PASS THRESHOLD</span>
+                                    <strong>60 / 100</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FEEDBACK -->
+                        <div class="feedback-grid">
+
+                            <article class="feedback-card strengths-card">
+
+                                <div class="feedback-card-heading">
+                                    <span class="feedback-icon">+</span>
+                                    <h3>Strengths</h3>
+                                </div>
+
+                                <ul id="strengthsList"></ul>
+
+                            </article>
+
+
+                            <article class="feedback-card weaknesses-card">
+
+                                <div class="feedback-card-heading">
+                                    <span class="feedback-icon">−</span>
+                                    <h3>Weaknesses</h3>
+                                </div>
+
+                                <ul id="weaknessesList"></ul>
+
+                            </article>
+
+
+                            <article class="feedback-card suggestions-card">
+
+                                <div class="feedback-card-heading">
+                                    <span class="feedback-icon">✧</span>
+                                    <h3>Ideas to Upgrade</h3>
+                                </div>
+
+                                <ul id="suggestionsList"></ul>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- RESET -->
+                        <button type="button" id="resetBtn" class="reset-btn">
+                            ↻ SCAN ANOTHER RESUME
+                        </button>
+
+                        <p class="disclaimer">
+                            This AI-generated assessment is a guide, not a guarantee
+                            of shortlisting or an employer's final hiring decision.
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ATS HISTORY -->
+                <section id="historyPanel" class="history-panel hidden">
+
+                    <div class="history-heading">
+
+                        <div>
+                            <span class="ats-overline">PERSONAL SCAN RECORD</span>
+                            <h2>ATS Test History</h2>
+                            <p>Every completed scan, saved to your account.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="history-back-button"
+                            id="historyBackBtn">
+                            ← Back to ATS
+                        </button>
+
+                    </div>
+
+
+                    <div id="historyList" class="history-list" aria-live="polite">
+
+                        <div class="history-loading">
+                            Loading your scan records...
+                        </div>
+
+                    </div>
+
+                </section>
 
             </section>
 
@@ -121,8 +499,12 @@
 
     </div>
 
+
+    <!-- NAVIGATION -->
     <script src="mock.js"></script>
+
+    <!-- ATS FUNCTIONALITY -->
+    <script type="module" src="ats.js"></script>
 
 </body>
 </html>
-```
